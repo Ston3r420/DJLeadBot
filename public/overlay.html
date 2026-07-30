@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>DJLeadBot Overlay</title>
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script src="/socket.io/socket.io.js"></script>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root { --teal: #00d4b4; --muted: #888; }
+
+        body { background: #0d0d0d; font-family: 'Inter', sans-serif; }
+
+        /* ── Click-to-start unlock screen ── */
+        #unlockScreen {
+            position: fixed;
+            inset: 0;
+            background: #0d0d0d;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            z-index: 9999;
+            cursor: pointer;
+        }
+        #unlockScreen.gone { display: none; }
+        #unlockScreen img { width: 72px; height: 72px; border-radius: 12px; object-fit: contain; }
+        #unlockScreen h2 { color: #00d4b4; font-size: 22px; font-weight: 700; }
+        #unlockScreen p  { color: #888; font-size: 15px; }
+        #unlockBtn {
+            margin-top: 8px;
+            background: #00d4b4;
+            color: #000;
+            border: none;
+            border-radius: 10px;
+            padding: 14px 40px;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: background 0.15s;
+        }
+        #unlockBtn:hover { background: #00a896; }
+
+        #songDisplay {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            background: rgba(13, 13, 13, 0.88);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            padding: 14px 18px 12px;
+            min-width: 260px;
+            max-width: 360px;
+            backdrop-filter: blur(8px);
+        }
+        #songDisplay.hidden { display: none; }
+
+        .song-label {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: var(--teal);
+            margin-bottom: 4px;
+        }
+        #songTitle {
+            font-size: 14px;
+            font-weight: 600;
+            color: #e8e8e8;
+            margin: 0 0 3px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        #requestedBy {
+            font-size: 11px;
+            color: var(--muted);
+            margin: 0 0 10px;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 3px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: var(--teal);
+            width: 0%;
+            transition: width 1s linear;
+            box-shadow: 0 0 6px var(--teal);
+        }
+
+        /* Player sits off-screen but IS rendered so YouTube API works */
+        #playerContainer {
+            position: fixed;
+            top: -9999px;
+            left: -9999px;
+            width: 320px;
+            height: 180px;
+            pointer-events: none;
+        }
+        #playerContainer iframe {
+            width: 320px !important;
+            height: 180px !important;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Click-to-unlock screen — dismissed on first interaction to allow autoplay -->
+<div id="unlockScreen">
+    <img src="/logo.png" alt="DJLeadBot" />
+    <h2>DJLeadBot</h2>
+    <p>Click to activate the music player</p>
+    <button id="unlockBtn">▶ Start Player</button>
+</div>
+
+<div id="songDisplay" class="hidden">
+    <div class="song-label">Now Playing</div>
+    <h2 id="songTitle">Song Title</h2>
+    <p id="requestedBy">Requested by: -</p>
+    <div class="progress-bar">
+        <div id="songProgress" class="progress-fill"></div>
+    </div>
+</div>
+
+<!-- Player must NOT be display:none — positioned off-screen instead -->
+<div id="playerContainer"></div>
+
+<script>
+/* ── Song Request Overlay ─────────────────────────────────────────────────── */
+const socket = io();
+
+const songDisplay  = document.getElementById('songDisplay');
+const songTitle    = document.getElementById('songTitle');
+const requestedBy  = document.getElementById('requestedBy');
+const songProgress = document.getElementById('songProgress');
+const unlockScreen = document.getElementById('unlockScreen');
+
+let songQueue        = [];
+let fallbackPlaylist = [];
+let fallbackIndex    = 0;
+let fallbackMode     = 'off';
+let isPlaying        = false;
+let playerReady      = false;
+let unlocked         = false;
+let player;
+let musicVolume      = 100;
+let youtubeDuckUntil   = 0;
+let duckRestoreTimer   = null;
+let volumeKickTimeout  = null;
+
+/* ── Unlock: browser requires a user gesture before allowing audio autoplay ── */
+function unlock() {
+    if (unlocked) return;
+    unlocked = true;
+    unlockScreen.classList.add('gone');
+    // Player is ready to receive commands — but do NOT auto-start.
+    // Music only plays when the user hits Play on the dashboard or sends !resume.
+}
+document.getElementById('unlockBtn').addEventListener('click', unlock);
+document.getElementById('unlockScreen').addEventListener('click', unlock);
+
+/* ── Volume helpers ─────────────────────────────────────────────────────── */
+function youtubeOrigin() {
+    try {
+        const o = location.origin;
+        if (o && o !== 'null' && !/^file:/i.test(o)) return o;
+    } catch (_) {}
+    return 'http://127.0.0.1';
+}
+
+function kickVolume(ms = 8500, step = 200) {
+    if (volumeKickTimeout) clearTimeout(volumeKickTimeout);
+    const stop = Date.now() + ms;
+    const tick = () => { applyVol(); if (Date.now() < stop) volumeKickTimeout = setTimeout(tick, step); else volumeKickTimeout = null; };
+    volumeKickTimeout = setTimeout(tick, 0);
+}
+
+function applyVol() {
+    if (!player?.setVolume) return;
+    let v = Math.max(0, Math.min(100, Math.round(Number(musicVolume) || 100)));
+    if (Date.now() < youtubeDuckUntil) v = Math.max(4, Math.round(v * 0.2));
+    try { player.setVolume(v); } catch (_) {}
+}
+
+function duckFor(sec) {
+    if (!player?.setVolume) return;
+    if (duckRestoreTimer) { clearTimeout(duckRestoreTimer); duckRestoreTimer = null; }
+    sec = Math.min(120, Math.max(3, Number(sec) || 10));
+    youtubeDuckUntil = Date.now() + sec * 1000;
+    applyVol(); kickVolume(sec * 1000 + 2000, 200);
+    duckRestoreTimer = setTimeout(() => {
+        youtubeDuckUntil = 0; duckRestoreTimer = null;
+        applyVol(); kickVolume(4000, 200);
+    }, sec * 1000);
+}
+
+/* ── YouTube IFrame ─────────────────────────────────────────────────────── */
+window.onYouTubeIframeAPIReady = function () {
+    player = new YT.Player('playerContainer', {
+        height: '180', width: '320', videoId: '',
+        playerVars: { autoplay: 0, controls: 0, disablekb: 1, enablejsapi: 1, playsinline: 1, rel: 0, origin: youtubeOrigin() },
+        events: {
+            onReady: () => {
+                playerReady = true;
+                applyVol();
+                kickVolume(5000, 200);
+                // Do NOT call checkQueue() here — wait for explicit Play command
+            },
+            onStateChange: (e) => {
+                if (e.data === YT.PlayerState.ENDED) {
+                    isPlaying = false;
+                    songDisplay.classList.add('hidden');
+                    setTimeout(checkQueue, 2000);
+                }
+                if (e.data === YT.PlayerState.PLAYING || e.data === YT.PlayerState.BUFFERING) applyVol();
+            },
+            onError: (e) => {
+                console.warn('[DJLeadBot] Player error', e.data);
+                isPlaying = false;
+                setTimeout(checkQueue, 1000);
+            }
+        }
+    });
+};
+
+/* ── Queue ──────────────────────────────────────────────────────────────── */
+function norm(s) { return { ...s, requestedBy: s?.requestedBy || s?.requested_by || '' }; }
+
+function checkQueue() {
+    if (isPlaying || !playerReady || !player?.loadVideoById) return;
+    if (!unlocked) return; // wait for user gesture
+    if (songQueue.length) { playSong(songQueue.shift()); return; }
+    if ((fallbackMode === 'override' || fallbackMode === 'fallback') && fallbackPlaylist.length) {
+        const s = { ...fallbackPlaylist[fallbackIndex], __fallback: true };
+        fallbackIndex = (fallbackIndex + 1) % fallbackPlaylist.length;
+        playSong(s);
+    }
+}
+
+function playSong(song) {
+    const e = norm(song);
+    isPlaying = true;
+    songTitle.innerText   = e.title;
+    requestedBy.innerText = `Requested by: ${e.requestedBy || 'unknown'}`;
+    songDisplay.classList.remove('hidden');
+    if (e.id != null && !e.__fallback) socket.emit('song_started', { id: e.id });
+    player.loadVideoById(e.videoId);
+    applyVol(); kickVolume(12000, 200);
+    if (window._pi) clearInterval(window._pi);
+    window._pi = setInterval(() => {
+        try {
+            const cur = player.getCurrentTime();
+            const dur = player.getDuration();
+            if (dur > 0) songProgress.style.width = ((cur / dur) * 100) + '%';
+        } catch (_) {}
+    }, 500);
+}
+
+/* ── Socket events ──────────────────────────────────────────────────────── */
+socket.on('music_volume', d => {
+    const r = parseInt(d?.volume, 10);
+    musicVolume = Number.isNaN(r) ? 100 : Math.max(0, Math.min(100, r));
+    applyVol(); kickVolume(6000, 200);
+});
+socket.on('new_song',     s => { songQueue.push(norm(s)); /* don't auto-start */ });
+socket.on('queue_update', q => {
+    songQueue = Array.isArray(q) ? q.map(norm) : [];
+    // Only continue playing if already playing — never auto-start from a queue update
+    if (isPlaying && unlocked) checkQueue();
+});
+socket.on('pause_song',  () => { if (player?.pauseVideo) player.pauseVideo(); });
+socket.on('resume_song', () => {
+    if (!unlocked || !playerReady) return;
+    try {
+        const state = typeof player.getPlayerState === 'function' ? player.getPlayerState() : -1;
+        if (state === 2) {          // PAUSED
+            player.playVideo();
+        } else if (!isPlaying) {
+            checkQueue();
+        } else {
+            player.playVideo();
+        }
+    } catch (_) {
+        if (!isPlaying) checkQueue();
+    }
+});
+socket.on('skip_song', () => {
+    if (window._pi) { clearInterval(window._pi); window._pi = null; }
+    songProgress.style.width = '0%';
+    isPlaying = false;
+    if (player?.stopVideo) player.stopVideo();
+    songDisplay.classList.add('hidden');
+    setTimeout(checkQueue, 500);
+});
+socket.on('fallback_playlist', d => {
+    const tracks = Array.isArray(d) ? d : (d?.tracks || []);
+    fallbackPlaylist = tracks.map(norm);
+    fallbackMode     = d?.mode || 'off';
+    fallbackIndex    = 0;
+    if (fallbackMode === 'override' && player?.stopVideo) {
+        isPlaying = false; player.stopVideo(); songDisplay.classList.add('hidden');
+        if (window._pi) clearInterval(window._pi);
+        // Don't auto-restart — wait for Play command
+    } else if (fallbackMode === 'off') {
+        fallbackPlaylist = [];
+    }
+    // Only continue if already mid-playback
+    if (isPlaying && unlocked) checkQueue();
+});
+socket.on('walk_on', d => duckFor(d?.duration));
+
+/* ── Preview mode: /overlay?preview=1 ──────────────────────────────────── */
+if (new URLSearchParams(location.search).get('preview') === '1') {
+    unlock();
+    songDisplay.classList.remove('hidden');
+    songTitle.textContent   = 'Preview — Song title';
+    requestedBy.textContent = 'Requested by: preview_viewer';
+    songProgress.style.width = '42%';
+}
+</script>
+</body>
+</html>

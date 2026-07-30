@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Song Queue</title>
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg:     #0a0a0a;
+      --card:   #111;
+      --input:  #181818;
+      --border: #222;
+      --teal:   #00d4b4;
+      --text:   #e8e8e8;
+      --muted:  #555;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 32px 20px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    header img {
+      width: 36px; height: 36px;
+      border-radius: 8px; object-fit: contain;
+    }
+    header h1 {
+      font-size: 18px; font-weight: 700; color: var(--teal);
+    }
+    .meta {
+      font-size: 12px; color: var(--muted); margin-left: auto; text-align: right; line-height: 1.6;
+    }
+    .empty {
+      text-align: center; padding: 60px 20px;
+      color: var(--muted); font-size: 15px;
+    }
+    .song {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      transition: border-color 0.15s;
+    }
+    .song:hover { border-color: #333; }
+    .num {
+      font-size: 12px; color: var(--muted);
+      width: 22px; text-align: right; flex-shrink: 0;
+    }
+    .info { flex: 1; min-width: 0; }
+    .title {
+      font-size: 14px; font-weight: 600;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      color: var(--text);
+    }
+    .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .dur {
+      font-size: 12px; color: var(--muted);
+      flex-shrink: 0; font-variant-numeric: tabular-nums;
+    }
+    .now-playing {
+      border-color: var(--teal);
+      background: rgba(0,212,180,0.05);
+    }
+    .now-playing .title { color: var(--teal); }
+    .badge {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.6px;
+      text-transform: uppercase; color: #000;
+      background: var(--teal); border-radius: 4px;
+      padding: 2px 6px; flex-shrink: 0;
+    }
+    .divider {
+      height: 1px; background: var(--border);
+      margin: 20px 0; border: none;
+    }
+    .section-label {
+      font-size: 10px; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; color: var(--muted);
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="/logo.png" alt="DJLeadBot" />
+    <h1>Song Queue</h1>
+    <div class="meta" id="meta">Loading...</div>
+  </header>
+  <div id="root"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    function fmtDur(ms) {
+      if (!ms) return '';
+      const s = Math.floor(ms / 1000);
+      return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+    }
+
+    function render(queue) {
+      const root = document.getElementById('root');
+      const meta = document.getElementById('meta');
+      const now  = new Date().toLocaleTimeString();
+
+      if (!queue.length) {
+        meta.textContent = `Updated ${now}`;
+        root.innerHTML = '<div class="empty">The queue is empty right now.<br/>Request a song with <strong>!sr</strong> in chat!</div>';
+        return;
+      }
+
+      meta.innerHTML = `${queue.length} song${queue.length !== 1 ? 's' : ''}<br/><span>Updated ${now}</span>`;
+
+      root.innerHTML = '';
+
+      queue.forEach((s, i) => {
+        const div = document.createElement('div');
+        div.className = 'song' + (i === 0 ? ' now-playing' : '');
+        div.innerHTML = `
+          ${i === 0 ? '<span class="badge">Up Next</span>' : `<span class="num">${i + 1}</span>`}
+          <div class="info">
+            <div class="title">${esc(s.title || 'Unknown')}</div>
+            <div class="sub">Requested by @${esc(s.requested_by || s.requestedBy || '?')}</div>
+          </div>
+          ${s.duration ? `<span class="dur">${fmtDur(s.duration)}</span>` : ''}
+        `;
+        root.appendChild(div);
+      });
+    }
+
+    function esc(s) {
+      return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
+
+    // Initial load
+    fetch('/api/queue')
+      .then(r => r.json())
+      .then(render)
+      .catch(() => {
+        document.getElementById('root').innerHTML = '<div class="empty">Could not load queue.</div>';
+      });
+
+    // Live updates via socket
+    const socket = io();
+    socket.on('queue_update', render);
+  </script>
+</body>
+</html>

@@ -1,0 +1,1288 @@
+{
+  "song_queue": [
+    {
+      "id": 1784917913661,
+      "title": "Plain White T's - Hey There Delilah",
+      "url": "https://www.youtube.com/watch?v=h_m-BjrxmgI",
+      "videoId": "h_m-BjrxmgI",
+      "duration": 243000,
+      "requested_by": "collcx",
+      "played": false
+    },
+    {
+      "id": 1784917943956,
+      "title": "Beg (On Your Knees)",
+      "url": "https://www.youtube.com/watch?v=g3Q2I7B9EGk",
+      "videoId": "g3Q2I7B9EGk",
+      "duration": 249000,
+      "requested_by": "collcx",
+      "played": false
+    },
+    {
+      "id": 1784917947689,
+      "title": "Sam Smith, Kim Petras - Unholy (Official Music Video)",
+      "url": "https://www.youtube.com/watch?v=Uq9gPaIzbe8",
+      "videoId": "Uq9gPaIzbe8",
+      "duration": 276000,
+      "requested_by": "collcx",
+      "played": false
+    },
+    {
+      "id": 1784925079695,
+      "title": "Crazy Frog - Axel F (Official Video)",
+      "url": "https://www.youtube.com/watch?v=k85mRPqvMbE",
+      "videoId": "k85mRPqvMbE",
+      "duration": 172000,
+      "requested_by": "collcx",
+      "played": false
+    },
+    {
+      "id": 1784917965832,
+      "title": "Lady Gaga - Born This Way (Official Music Video)",
+      "url": "https://www.youtube.com/watch?v=wV1FrqwZyKw",
+      "videoId": "wV1FrqwZyKw",
+      "duration": 440000,
+      "requested_by": "collcx",
+      "played": false
+    },
+    {
+      "id": 1784917977690,
+      "title": "Fergie - Big Girls Don't Cry (Personal) (Official Music Video)",
+      "url": "https://www.youtube.com/watch?v=agrXgrAgQ0U",
+      "videoId": "agrXgrAgQ0U",
+      "duration": 308000,
+      "requested_by": "2giveandtake",
+      "played": false
+    },
+    {
+      "id": 1784917978559,
+      "title": "P!nk - F**kin' Perfect (Official Video - Explicit)",
+      "url": "https://www.youtube.com/watch?v=ocDlOD1Hw9k",
+      "videoId": "ocDlOD1Hw9k",
+      "duration": 248000,
+      "requested_by": "collcx",
+      "played": false
+    },
+    {
+      "id": 1784917989511,
+      "title": "Lady Gaga - Abracadabra (Official Music Video)",
+      "url": "https://www.youtube.com/watch?v=vBynw9Isr28",
+      "videoId": "vBynw9Isr28",
+      "duration": 270000,
+      "requested_by": "collcx",
+      "played": false
+    },
+    {
+      "id": 1784918005175,
+      "title": "Genesis - Abacab (Official Music Video)",
+      "url": "https://www.youtube.com/watch?v=suCNZe3Gwkw",
+      "videoId": "suCNZe3Gwkw",
+      "duration": 251000,
+      "requested_by": "2giveandtake",
+      "played": false
+    },
+    {
+      "id": 1784918017199,
+      "title": "Genesis - No Son Of Mine (Official Music Video)",
+      "url": "https://www.youtube.com/watch?v=0f2Pt1aqDMo",
+      "videoId": "0f2Pt1aqDMo",
+      "duration": 397000,
+      "requested_by": "collcx",
+      "played": false
+    },
+    {
+      "id": 1784918024757,
+      "title": "Luther Vandross - Dance With My Father (Official Video)",
+      "url": "https://www.youtube.com/watch?v=wmDxJrggie8",
+      "videoId": "wmDxJrggie8",
+      "duration": 260000,
+      "requested_by": "collcx",
+      "played": false
+    },
+    {
+      "id": 1784918038456,
+      "title": "Genesis - Follow You Follow Me (Official Music Video)",
+      "url": "https://www.youtube.com/watch?v=DyDRXbP1MaY",
+      "videoId": "DyDRXbP1MaY",
+      "duration": 237000,
+      "requested_by": "2giveandtake",
+      "played": false
+    },
+    {
+      "id": 1784918039811,
+      "title": "Scooter - How Much Is the Fish?",
+      "url": "https://www.youtube.com/watch?v=teW0KULIir0",
+      "videoId": "teW0KULIir0",
+      "duration": 226000,
+      "requested_by": "collcx",
+      "played": false
+    },
+    {
+      "id": 1784918057749,
+      "title": "Alannah Myles - Black Velvet",
+      "url": "https://www.youtube.com/watch?v=tT4d1LQy4es",
+      "videoId": "tT4d1LQy4es",
+      "duration": 291000,
+      "requested_by": "2giveandtake",
+      "played": false
+    },
+    {
+      "id": 1784918064579,
+      "title": "Ram Jam - Black Betty (Official Video)",
+      "url": "https://www.youtube.com/watch?v=I_2D8Eo15wE",
+      "videoId": "I_2D8Eo15wE",
+      "duration": 145000,
+      "requested_by": "collcx",
+      "played": false
+    },
+    {
+      "id": 1784918081126,
+      "title": "Lost [Official Music Video] - Linkin Park",
+      "url": "https://www.youtube.com/watch?v=7NK_JOkuSVY",
+      "videoId": "7NK_JOkuSVY",
+      "duration": 199000,
+      "requested_by": "collcx",
+      "played": false
+    },
+    {
+      "id": 1784918091022,
+      "title": "Metallica: Enter Sandman (Official Music Video)",
+      "url": "https://www.youtube.com/watch?v=CD-E-LDc384",
+      "videoId": "CD-E-LDc384",
+      "duration": 331000,
+      "requested_by": "collcx",
+      "played": false
+    },
+    {
+      "id": 1784918106299,
+      "title": "Friendly Fire [Official Music Video]  - Linkin Park",
+      "url": "https://www.youtube.com/watch?v=HMluqSGag5E",
+      "videoId": "HMluqSGag5E",
+      "duration": 177000,
+      "requested_by": "collcx",
+      "played": false
+    },
+    {
+      "id": 1784918152722,
+      "title": "In The End [Official HD Music Video] - Linkin Park",
+      "url": "https://www.youtube.com/watch?v=eVTXPUF4Oz4",
+      "videoId": "eVTXPUF4Oz4",
+      "duration": 219000,
+      "requested_by": "collcx",
+      "played": false
+    },
+    {
+      "id": 1784918176639,
+      "title": "Paul Simon - Graceland (Official Audio)",
+      "url": "https://www.youtube.com/watch?v=GP6a-7MP91g",
+      "videoId": "GP6a-7MP91g",
+      "duration": 293000,
+      "requested_by": "2giveandtake",
+      "played": false
+    },
+    {
+      "id": 1784918203631,
+      "title": "Tom Walker - Leave a Light On (Official Video)",
+      "url": "https://www.youtube.com/watch?v=nqnkBdExjws",
+      "videoId": "nqnkBdExjws",
+      "duration": 209000,
+      "requested_by": "collcx",
+      "played": false
+    },
+    {
+      "id": 1784918228428,
+      "title": "Belinda Carlisle - Leave A Light On (Official Music Video) (4K Remaster)",
+      "url": "https://www.youtube.com/watch?v=pmZYE8j2ZNs",
+      "videoId": "pmZYE8j2ZNs",
+      "duration": 257000,
+      "requested_by": "2giveandtake",
+      "played": false
+    },
+    {
+      "id": 1784918243875,
+      "title": "Stand by Me",
+      "url": "https://www.youtube.com/watch?v=inV4yR8oRMk",
+      "videoId": "inV4yR8oRMk",
+      "duration": 227000,
+      "requested_by": "collcx",
+      "played": false
+    },
+    {
+      "id": 1784918263370,
+      "title": "U2 - The Unforgettable Fire (Official Music Video)",
+      "url": "https://www.youtube.com/watch?v=KTzmzrruHwc",
+      "videoId": "KTzmzrruHwc",
+      "duration": 289000,
+      "requested_by": "2giveandtake",
+      "played": false
+    },
+    {
+      "id": 1784918263872,
+      "title": "Disturbed  - The Sound Of Silence (Official Music Video) [4K UPGRADE]",
+      "url": "https://www.youtube.com/watch?v=u9Dg-g7t2l4",
+      "videoId": "u9Dg-g7t2l4",
+      "duration": 263000,
+      "requested_by": "collcx",
+      "played": false
+    },
+    {
+      "id": 1784918276469,
+      "title": "U2 - Where The Streets Have No Name (Official Music Video)",
+      "url": "https://www.youtube.com/watch?v=GzZWSrr5wFI",
+      "videoId": "GzZWSrr5wFI",
+      "duration": 434000,
+      "requested_by": "collcx",
+      "played": false
+    },
+    {
+      "id": 1784918284872,
+      "title": "America - A Horse With No Name (Official Audio)",
+      "url": "https://www.youtube.com/watch?v=na47wMFfQCo",
+      "videoId": "na47wMFfQCo",
+      "duration": 252000,
+      "requested_by": "collcx",
+      "played": false
+    },
+    {
+      "id": 1784918300849,
+      "title": "Kansas - Dust in the Wind (Official Video)",
+      "url": "https://www.youtube.com/watch?v=tH2w6Oxx0kQ",
+      "videoId": "tH2w6Oxx0kQ",
+      "duration": 200000,
+      "requested_by": "collcx",
+      "played": false
+    },
+    {
+      "id": 1784918309941,
+      "title": "Journey - Don't Stop Believin' (Official Audio)",
+      "url": "https://www.youtube.com/watch?v=1k8craCGpgs",
+      "videoId": "1k8craCGpgs",
+      "duration": 251000,
+      "requested_by": "collcx",
+      "played": false
+    },
+    {
+      "id": 1784918352340,
+      "title": "Linkin Park - In The End | Ten Second Songs 20 Style Cover",
+      "url": "https://www.youtube.com/watch?v=urzWY6sqVGw",
+      "videoId": "urzWY6sqVGw",
+      "duration": 256000,
+      "requested_by": "RopeDropMohawk",
+      "played": false
+    },
+    {
+      "id": 1784918409015,
+      "title": "Fade To Black (Remastered)",
+      "url": "https://www.youtube.com/watch?v=9HZ_tx8aWuA",
+      "videoId": "9HZ_tx8aWuA",
+      "duration": 418000,
+      "requested_by": "iamnevergrowingup",
+      "played": false
+    },
+    {
+      "id": 1784919731409,
+      "title": "All Time Low X I Prevail - \"Hate This Song\" (Official Visualizer)",
+      "url": "https://www.youtube.com/watch?v=vRUjHvpB60w",
+      "videoId": "vRUjHvpB60w",
+      "duration": 176000,
+      "requested_by": "RopeDropMohawk",
+      "played": false
+    },
+    {
+      "id": 1784919918830,
+      "title": "Eminem - Rap God (Explicit)",
+      "url": "https://www.youtube.com/watch?v=XbGs_qK2PQA",
+      "videoId": "XbGs_qK2PQA",
+      "duration": 370000,
+      "requested_by": "collcx",
+      "played": false
+    },
+    {
+      "id": 1784919949665,
+      "title": "Michael Jackson - Dirty Diana (Official Video)",
+      "url": "https://www.youtube.com/watch?v=yUi_S6YWjZw",
+      "videoId": "yUi_S6YWjZw",
+      "duration": 306000,
+      "requested_by": "collcx",
+      "played": false
+    },
+    {
+      "id": 1784919968222,
+      "title": "Survivor - Eye Of The Tiger (Official HD Video)",
+      "url": "https://www.youtube.com/watch?v=btPJPFnesV4",
+      "videoId": "btPJPFnesV4",
+      "duration": 245000,
+      "requested_by": "collcx",
+      "played": false
+    },
+    {
+      "id": 1784919986775,
+      "title": "The Clash - Should I Stay or Should I Go (Official Video)",
+      "url": "https://www.youtube.com/watch?v=xMaE6toi4mk",
+      "videoId": "xMaE6toi4mk",
+      "duration": 190000,
+      "requested_by": "nordischbydithmarschen",
+      "played": false
+    },
+    {
+      "id": 1784919993531,
+      "title": "Jon Bon Jovi - Blaze Of Glory (Official Music Video)",
+      "url": "https://www.youtube.com/watch?v=MfmYCM4CS8o",
+      "videoId": "MfmYCM4CS8o",
+      "duration": 345000,
+      "requested_by": "collcx",
+      "played": false
+    },
+    {
+      "id": 1784920071824,
+      "title": "Jessie J - Masterpiece",
+      "url": "https://www.youtube.com/watch?v=PTOFEgJ9zzI",
+      "videoId": "PTOFEgJ9zzI",
+      "duration": 239000,
+      "requested_by": "collcx",
+      "played": false
+    },
+    {
+      "id": 1784920074183,
+      "title": "Taylor Swift - Delicate",
+      "url": "https://www.youtube.com/watch?v=tCXGJQYZ9JA",
+      "videoId": "tCXGJQYZ9JA",
+      "duration": 235000,
+      "requested_by": "betjamoe",
+      "played": false
+    },
+    {
+      "id": 1784920084790,
+      "title": "Sting - Fragile",
+      "url": "https://www.youtube.com/watch?v=lB6a-iD6ZOY",
+      "videoId": "lB6a-iD6ZOY",
+      "duration": 232000,
+      "requested_by": "collcx",
+      "played": false
+    },
+    {
+      "id": 1784920093926,
+      "title": "Taylor Swift - tolerate it (Official Lyric Video)",
+      "url": "https://www.youtube.com/watch?v=ukxEKY_7MOc",
+      "videoId": "ukxEKY_7MOc",
+      "duration": 248000,
+      "requested_by": "betjamoe",
+      "played": false
+    },
+    {
+      "id": 1784920093934,
+      "title": "Sting - Desert Rose",
+      "url": "https://www.youtube.com/watch?v=C3lWwBslWqg",
+      "videoId": "C3lWwBslWqg",
+      "duration": 284000,
+      "requested_by": "collcx",
+      "played": false
+    },
+    {
+      "id": 1784920112538,
+      "title": "Taylor Swift - I Can Do It With A Broken Heart (Official Video)",
+      "url": "https://www.youtube.com/watch?v=Sl6en1NPTYM",
+      "videoId": "Sl6en1NPTYM",
+      "duration": 223000,
+      "requested_by": "betjamoe",
+      "played": false
+    },
+    {
+      "id": 1784920149050,
+      "title": "Music Instructor   Hymn",
+      "url": "https://www.youtube.com/watch?v=amuVheolTpo",
+      "videoId": "amuVheolTpo",
+      "duration": 207000,
+      "requested_by": "collcx",
+      "played": false
+    },
+    {
+      "id": 1784920168179,
+      "title": "4 Chords | Music Videos | The Axis Of Awesome",
+      "url": "https://www.youtube.com/watch?v=oOlDewpCfZQ",
+      "videoId": "oOlDewpCfZQ",
+      "duration": 380000,
+      "requested_by": "MissManatee",
+      "played": false
+    },
+    {
+      "id": 1784920226136,
+      "title": "The Cranberries - Zombie (Official Music Video)",
+      "url": "https://www.youtube.com/watch?v=6Ejga4kJUts",
+      "videoId": "6Ejga4kJUts",
+      "duration": 308000,
+      "requested_by": "collcx",
+      "played": false
+    },
+    {
+      "id": 1784920266023,
+      "title": "Ronald Jenkees - 56K (Rap)",
+      "url": "https://www.youtube.com/watch?v=t2jIUfafMMQ",
+      "videoId": "t2jIUfafMMQ",
+      "duration": 183000,
+      "requested_by": "MissManatee",
+      "played": false
+    },
+    {
+      "id": 1784920332847,
+      "title": "Johnny Cash - Hurt",
+      "url": "https://www.youtube.com/watch?v=8AHCfZTRGiI",
+      "videoId": "8AHCfZTRGiI",
+      "duration": 229000,
+      "requested_by": "collcx",
+      "played": false
+    },
+    {
+      "id": 1784920374742,
+      "title": "2026 Jekyll and Hyde Prediction",
+      "url": "https://www.youtube.com/watch?v=5kcZw-PqSF0",
+      "videoId": "5kcZw-PqSF0",
+      "duration": 789000,
+      "requested_by": "collcx",
+      "played": false
+    },
+    {
+      "id": 1784920413328,
+      "title": "VeggieTales: His Cheeseburger - Silly Song",
+      "url": "https://www.youtube.com/watch?v=CmIKR458M0A",
+      "videoId": "CmIKR458M0A",
+      "duration": 269000,
+      "requested_by": "MissManatee",
+      "played": false
+    },
+    {
+      "id": 1784920413435,
+      "title": "Rick Astley - Never Gonna Give You Up (Official Video) (4K Remaster)",
+      "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+      "videoId": "dQw4w9WgXcQ",
+      "duration": 214000,
+      "requested_by": "collcx",
+      "played": false
+    },
+    {
+      "id": 1784920565209,
+      "title": "Manowar - Carry On",
+      "url": "https://www.youtube.com/watch?v=x2lAoXsJ-tE",
+      "videoId": "x2lAoXsJ-tE",
+      "duration": 259000,
+      "requested_by": "collcx",
+      "played": false
+    },
+    {
+      "id": 1784920932122,
+      "title": "New Kids On The Block - Step by step (HD Remastered)",
+      "url": "https://www.youtube.com/watch?v=VbxJv8MGCbc",
+      "videoId": "VbxJv8MGCbc",
+      "duration": 269000,
+      "requested_by": "collcx",
+      "played": false
+    },
+    {
+      "id": 1784920948431,
+      "title": "Michael Patrick Kelly - Blurry Eyes (Official Video)",
+      "url": "https://www.youtube.com/watch?v=OrIraDLbNMA",
+      "videoId": "OrIraDLbNMA",
+      "duration": 259000,
+      "requested_by": "collcx",
+      "played": false
+    },
+    {
+      "id": 1784920965473,
+      "title": "Alice Cooper - Poison",
+      "url": "https://www.youtube.com/watch?v=Qq4j1LtCdww",
+      "videoId": "Qq4j1LtCdww",
+      "duration": 269000,
+      "requested_by": "collcx",
+      "played": false
+    },
+    {
+      "id": 1784920983312,
+      "title": "Michael Patrick Kelly - Wonders (Official Video) ft. Rakim",
+      "url": "https://www.youtube.com/watch?v=Jjo7xWkD1Cs",
+      "videoId": "Jjo7xWkD1Cs",
+      "duration": 239000,
+      "requested_by": "collcx",
+      "played": false
+    },
+    {
+      "id": 1784921073784,
+      "title": "Billie Eilish, Khalid - lovely",
+      "url": "https://www.youtube.com/watch?v=V1Pl8CzNzCw",
+      "videoId": "V1Pl8CzNzCw",
+      "duration": 201000,
+      "requested_by": "collcx",
+      "played": false
+    },
+    {
+      "id": 1784921082472,
+      "title": "NANA - Lonely (Official Video)",
+      "url": "https://www.youtube.com/watch?v=99f_P5YKnX8",
+      "videoId": "99f_P5YKnX8",
+      "duration": 248000,
+      "requested_by": "collcx",
+      "played": false
+    },
+    {
+      "id": 1784921095218,
+      "title": "Kanye West - Gold Digger ft. Jamie Foxx",
+      "url": "https://www.youtube.com/watch?v=6vwNcNOTVzY",
+      "videoId": "6vwNcNOTVzY",
+      "duration": 222000,
+      "requested_by": "betjamoe",
+      "played": false
+    },
+    {
+      "id": 1784921283292,
+      "title": "Billie Eilish x Juice WRLD - lovely (Unreleased) ft. Khalid",
+      "url": "https://www.youtube.com/watch?v=n-2WNYc6gHk",
+      "videoId": "n-2WNYc6gHk",
+      "duration": 201000,
+      "requested_by": "betjamoe",
+      "played": false
+    },
+    {
+      "id": 1784921327672,
+      "title": "The Kid LAROI, Justin Bieber - STAY (Official Video)",
+      "url": "https://www.youtube.com/watch?v=kTJczUoc26U",
+      "videoId": "kTJczUoc26U",
+      "duration": 158000,
+      "requested_by": "collcx",
+      "played": false
+    },
+    {
+      "id": 1784922215544,
+      "title": "Chris Brown - Look At Me Now ft. Lil Wayne, Busta Rhymes (Cover by Karmin)",
+      "url": "https://www.youtube.com/watch?v=khCokQt--l4",
+      "videoId": "khCokQt--l4",
+      "duration": 216000,
+      "requested_by": "iamnevergrowingup",
+      "played": false
+    },
+    {
+      "id": 1784922217180,
+      "title": "Berlin - Take My Breath Away (Official Video - Top Gun)",
+      "url": "https://www.youtube.com/watch?v=Bx51eegLTY8",
+      "videoId": "Bx51eegLTY8",
+      "duration": 252000,
+      "requested_by": "MamaWizzz",
+      "played": false
+    },
+    {
+      "id": 1784922235406,
+      "title": "Jimmy Buffet \"Volcano\" - live at the Royal Albert Hall - MUSIC FOR MONTSERRAT",
+      "url": "https://www.youtube.com/watch?v=Sn3Xhq6S30M",
+      "videoId": "Sn3Xhq6S30M",
+      "duration": 263000,
+      "requested_by": "iamnevergrowingup",
+      "played": false
+    },
+    {
+      "id": 1784922728707,
+      "title": "Madness - Our House (Official 4K Video)",
+      "url": "https://www.youtube.com/watch?v=KwIe_sjKeAY",
+      "videoId": "KwIe_sjKeAY",
+      "duration": 227000,
+      "requested_by": "collcx",
+      "played": false
+    },
+    {
+      "id": 1784922824245,
+      "title": "The Verve - Sonnet",
+      "url": "https://www.youtube.com/watch?v=r2vGa-yLiso",
+      "videoId": "r2vGa-yLiso",
+      "duration": 254000,
+      "requested_by": "alien7301",
+      "played": false
+    },
+    {
+      "id": 1784923831376,
+      "title": "Lazy Town | Cooking By The Book Music Video",
+      "url": "https://www.youtube.com/watch?v=ZD71JeX4Vk0",
+      "videoId": "ZD71JeX4Vk0",
+      "duration": 101000,
+      "requested_by": "betjamoe",
+      "played": false
+    },
+    {
+      "id": 1784923867757,
+      "title": "WAR - Low Rider (Official Video) [Remastered in 4K]",
+      "url": "https://www.youtube.com/watch?v=BsrqKE1iqqo",
+      "videoId": "BsrqKE1iqqo",
+      "duration": 220000,
+      "requested_by": "betjamoe",
+      "played": false
+    },
+    {
+      "id": 1784924710075,
+      "title": "Oasis - Don’t Look Back In Anger",
+      "url": "https://www.youtube.com/watch?v=cmpRLQZkTb8",
+      "videoId": "cmpRLQZkTb8",
+      "duration": 288000,
+      "requested_by": "collcx",
+      "played": false
+    },
+    {
+      "id": 1784926114915,
+      "title": "George Michael - Careless Whisper (Official Video)",
+      "url": "https://www.youtube.com/watch?v=izGwDsrQ1eQ",
+      "videoId": "izGwDsrQ1eQ",
+      "duration": 301000,
+      "requested_by": "collcx",
+      "played": false
+    },
+    {
+      "id": 1784926758554,
+      "title": "Madonna - Frozen (Official Video) [HD]",
+      "url": "https://www.youtube.com/watch?v=XS088Opj9o0",
+      "videoId": "XS088Opj9o0",
+      "duration": 329000,
+      "requested_by": "collcx",
+      "played": false
+    },
+    {
+      "id": 1784926772550,
+      "title": "U 96 - Das Boot",
+      "url": "https://www.youtube.com/watch?v=YVxXbTk-zsQ",
+      "videoId": "YVxXbTk-zsQ",
+      "duration": 209000,
+      "requested_by": "collcx",
+      "played": false
+    },
+    {
+      "id": 1784927952015,
+      "title": "Super Sharp Shooter",
+      "url": "https://www.youtube.com/watch?v=ByqSxjMo_5A",
+      "videoId": "ByqSxjMo_5A",
+      "duration": 385000,
+      "requested_by": "iamnevergrowingup",
+      "played": false
+    }
+  ],
+  "song_history": [
+    {
+      "id": 1784917938016,
+      "title": "Hyper Crush - Rage",
+      "url": "https://www.youtube.com/watch?v=qf0aHI_a8d0",
+      "videoId": "qf0aHI_a8d0",
+      "duration": 211000,
+      "requested_by": "collcx",
+      "played": true,
+      "played_at": "2026-07-24T21:49:30.244Z"
+    },
+    {
+      "id": 1784917911946,
+      "title": "Plan B - She Said",
+      "url": "https://www.youtube.com/watch?v=rQjh9H-ymK4",
+      "videoId": "rQjh9H-ymK4",
+      "duration": 232000,
+      "requested_by": "2giveandtake",
+      "played": true,
+      "played_at": "2026-07-24T21:45:36.462Z"
+    },
+    {
+      "id": 1784917889994,
+      "title": "Simple Plan - Untitled (Official Video)",
+      "url": "https://www.youtube.com/watch?v=ZQ7oqmikZDQ",
+      "videoId": "ZQ7oqmikZDQ",
+      "duration": 220000,
+      "requested_by": "dionneartis",
+      "played": true,
+      "played_at": "2026-07-24T21:41:54.432Z"
+    },
+    {
+      "id": 1784917803385,
+      "title": "Have You Seen Her",
+      "url": "https://www.youtube.com/watch?v=XpTfl0Y5CN8",
+      "videoId": "XpTfl0Y5CN8",
+      "duration": 283000,
+      "requested_by": "collcx",
+      "played": true,
+      "played_at": "2026-07-24T21:37:08.791Z"
+    },
+    {
+      "id": 1784917795283,
+      "title": "Heaven 17 - Temptation (Official Video), Full HD (AI Remastered and Upscaled)",
+      "url": "https://www.youtube.com/watch?v=jNiwdJO4_yU",
+      "videoId": "jNiwdJO4_yU",
+      "duration": 185000,
+      "requested_by": "2giveandtake",
+      "played": true,
+      "played_at": "2026-07-24T21:34:01.781Z"
+    },
+    {
+      "id": 1784917841497,
+      "title": "AC/DC - Thunderstruck (Official Video)",
+      "url": "https://www.youtube.com/watch?v=v2AC41dglnM",
+      "videoId": "v2AC41dglnM",
+      "duration": 293000,
+      "requested_by": "collcx",
+      "played": true,
+      "played_at": "2026-07-24T21:29:06.220Z"
+    },
+    {
+      "id": 1784917768479,
+      "title": "Timmy Trumpet - Mars (Official Music Video)",
+      "url": "https://www.youtube.com/watch?v=dcS4oI7TFKQ",
+      "videoId": "dcS4oI7TFKQ",
+      "duration": 194000,
+      "requested_by": "collcx",
+      "played": true,
+      "played_at": "2026-07-24T21:25:49.762Z"
+    },
+    {
+      "id": 1784917751566,
+      "title": "Annie Lennox - Walking on Broken Glass (Official Video)",
+      "url": "https://www.youtube.com/watch?v=y25stK5ymlA",
+      "videoId": "y25stK5ymlA",
+      "duration": 239000,
+      "requested_by": "collcx",
+      "played": true,
+      "played_at": "2026-07-24T21:21:48.273Z"
+    },
+    {
+      "id": 1784917744108,
+      "title": "Faithless - Insomnia (Official 4K Video)",
+      "url": "https://www.youtube.com/watch?v=P8JEm4d6Wu4",
+      "videoId": "P8JEm4d6Wu4",
+      "duration": 215000,
+      "requested_by": "collcx",
+      "played": true,
+      "played_at": "2026-07-24T21:18:10.797Z"
+    },
+    {
+      "id": 1784917720791,
+      "title": "Dusty Douglas - Hedgehog on a Roomba [Official Music Video]",
+      "url": "https://www.youtube.com/watch?v=XfGyTaf0vbQ",
+      "videoId": "XfGyTaf0vbQ",
+      "duration": 64000,
+      "requested_by": "collcx",
+      "played": true,
+      "played_at": "2026-07-24T21:17:04.335Z"
+    },
+    {
+      "id": 1784917702492,
+      "title": "Redneck Star Trek TNG – The Next Redneckeration | AI Country Star Trek Parody",
+      "url": "https://www.youtube.com/watch?v=mZvr9D-EWLQ",
+      "videoId": "mZvr9D-EWLQ",
+      "duration": 222000,
+      "requested_by": "collcx",
+      "played": true,
+      "played_at": "2026-07-24T21:13:20.169Z"
+    },
+    {
+      "id": 1784917653834,
+      "title": "t.A.T.u. - All The Things She Said (Official Music Video)",
+      "url": "https://www.youtube.com/watch?v=8mGBaXPlri8",
+      "videoId": "8mGBaXPlri8",
+      "duration": 227000,
+      "requested_by": "collcx",
+      "played": true,
+      "played_at": "2026-07-24T21:09:31.079Z"
+    },
+    {
+      "id": 1784917642715,
+      "title": "Loreen - Tattoo (Official Audio)",
+      "url": "https://www.youtube.com/watch?v=PcCD9n0ZYew",
+      "videoId": "PcCD9n0ZYew",
+      "duration": 184000,
+      "requested_by": "collcx",
+      "played": true,
+      "played_at": "2026-07-24T21:06:25.016Z"
+    },
+    {
+      "id": 1784917628558,
+      "title": "Warren G - Regulate (Official Music Video) ft. Nate Dogg",
+      "url": "https://www.youtube.com/watch?v=1plPyJdXKIY",
+      "videoId": "1plPyJdXKIY",
+      "duration": 239000,
+      "requested_by": "collcx",
+      "played": true,
+      "played_at": "2026-07-24T21:02:24.167Z"
+    },
+    {
+      "id": 1784917544526,
+      "title": "Loreen - Euphoria (Official Music Video)",
+      "url": "https://www.youtube.com/watch?v=bcnWysA9gxo",
+      "videoId": "bcnWysA9gxo",
+      "duration": 233000,
+      "requested_by": "collcx",
+      "played": true,
+      "played_at": "2026-07-24T20:58:29.663Z"
+    },
+    {
+      "id": 1784918047098,
+      "title": "Scooter - Nessaja",
+      "url": "https://www.youtube.com/watch?v=OGv1ZaUe-wQ",
+      "videoId": "OGv1ZaUe-wQ",
+      "duration": 210000,
+      "requested_by": "collcx",
+      "played": true,
+      "played_at": "2026-07-24T20:54:57.690Z"
+    },
+    {
+      "id": 1784917304051,
+      "title": "That's How You Know | Enchanted | Disney UK",
+      "url": "https://www.youtube.com/watch?v=NxFgCjvJupk",
+      "videoId": "NxFgCjvJupk",
+      "duration": 162000,
+      "requested_by": "MissManatee",
+      "played": true,
+      "played_at": "2026-07-24T20:52:13.565Z"
+    },
+    {
+      "id": 1784917266630,
+      "title": "George Michael - Father Figure (Official Video)",
+      "url": "https://www.youtube.com/watch?v=m_9hfHvQSNo",
+      "videoId": "m_9hfHvQSNo",
+      "duration": 337000,
+      "requested_by": "collcx",
+      "played": true,
+      "played_at": "2026-07-24T20:46:34.619Z"
+    },
+    {
+      "id": 1784917159316,
+      "title": "Rea Garvey - Halo (Official Music Video)",
+      "url": "https://www.youtube.com/watch?v=Y-pzJ0OvCz8",
+      "videoId": "Y-pzJ0OvCz8",
+      "duration": 179000,
+      "requested_by": "collcx",
+      "played": true,
+      "played_at": "2026-07-24T20:43:33.337Z"
+    },
+    {
+      "id": 1784917149390,
+      "title": "Baz Luhrmann - Everybody's Free To Wear Sunscreen",
+      "url": "https://www.youtube.com/watch?v=sTJ7AzBIJoI",
+      "videoId": "sTJ7AzBIJoI",
+      "duration": 304000,
+      "requested_by": "collcx",
+      "played": true,
+      "played_at": "2026-07-24T20:38:27.071Z"
+    },
+    {
+      "id": 1784924677183,
+      "title": "Oasis - Some Might Say (Official HD Remastered Video)",
+      "url": "https://www.youtube.com/watch?v=oxOjIj18I9E",
+      "videoId": "oxOjIj18I9E",
+      "duration": 262000,
+      "requested_by": "iamnevergrowingup",
+      "played": true,
+      "played_at": "2026-07-24T20:34:03.006Z"
+    },
+    {
+      "id": 1784917312824,
+      "title": "Moves Like Jagger - Maroon 5 featuring Christina Aguilera",
+      "url": "https://www.youtube.com/watch?v=suRsxpoAc5w",
+      "videoId": "suRsxpoAc5w",
+      "duration": 203000,
+      "requested_by": "2giveandtake",
+      "played": true,
+      "played_at": "2026-07-24T20:30:38.537Z"
+    },
+    {
+      "id": 1784917096775,
+      "title": "Crazy Frog - Axel F (Official Video)",
+      "url": "https://www.youtube.com/watch?v=k85mRPqvMbE",
+      "videoId": "k85mRPqvMbE",
+      "duration": 172000,
+      "requested_by": "collcx",
+      "played": true,
+      "played_at": "2026-07-24T20:27:44.388Z"
+    },
+    {
+      "id": 1784917117769,
+      "title": "\"I Love Rock 'n' Roll\" - Joan Jett & the Blackhearts (Official Video)",
+      "url": "https://www.youtube.com/watch?v=wMsazR6Tnf8",
+      "videoId": "wMsazR6Tnf8",
+      "duration": 221000,
+      "requested_by": "collcx",
+      "played": true,
+      "played_at": "2026-07-24T20:24:01.078Z"
+    },
+    {
+      "id": 1784917083298,
+      "title": "Lola Young - Messy (Official Video)",
+      "url": "https://www.youtube.com/watch?v=k-k2_Liofy8",
+      "videoId": "k-k2_Liofy8",
+      "duration": 285000,
+      "requested_by": "collcx",
+      "played": true,
+      "played_at": "2026-07-24T20:19:14.237Z"
+    },
+    {
+      "id": 1784917074735,
+      "title": "GAYLE - abcdefu (Official Music Video)",
+      "url": "https://www.youtube.com/watch?v=NaFd8ucHLuo",
+      "videoId": "NaFd8ucHLuo",
+      "duration": 178000,
+      "requested_by": "collcx",
+      "played": true,
+      "played_at": "2026-07-24T20:16:13.689Z"
+    },
+    {
+      "id": 1784920083553,
+      "title": "Mamma Knows Best",
+      "url": "https://www.youtube.com/watch?v=-p8T93RZhKE",
+      "videoId": "-p8T93RZhKE",
+      "duration": 196000,
+      "requested_by": "iamnevergrowingup",
+      "played": true,
+      "played_at": "2026-07-24T20:12:55.818Z"
+    },
+    {
+      "id": 1784923671402,
+      "title": "Dance Or Die  | DJ Jazzy Jeff & The Fresh Prince",
+      "url": "https://www.youtube.com/watch?v=LlRyBb51sFM",
+      "videoId": "LlRyBb51sFM",
+      "duration": 260000,
+      "requested_by": "iamnevergrowingup",
+      "played": true,
+      "played_at": "2026-07-24T20:08:32.374Z"
+    },
+    {
+      "id": 1784917065658,
+      "title": "Carmen Twillie, Lebo M. - Circle of Life (From \"The Lion King\")",
+      "url": "https://www.youtube.com/watch?v=GibiNy4d4gc",
+      "videoId": "GibiNy4d4gc",
+      "duration": 247000,
+      "requested_by": "collcx",
+      "played": true,
+      "played_at": "2026-07-24T20:04:23.210Z"
+    },
+    {
+      "id": 1784917048102,
+      "title": "Eminem - Not Afraid",
+      "url": "https://www.youtube.com/watch?v=j5-yKhDd64s",
+      "videoId": "j5-yKhDd64s",
+      "duration": 259000,
+      "requested_by": "collcx",
+      "played": true,
+      "played_at": "2026-07-24T20:00:01.881Z"
+    },
+    {
+      "id": 1784916980454,
+      "title": "Sananda Maitreya - Sign Your Name",
+      "url": "https://www.youtube.com/watch?v=dluHzQhLcME",
+      "videoId": "dluHzQhLcME",
+      "duration": 290000,
+      "requested_by": "collcx",
+      "played": true,
+      "played_at": "2026-07-24T19:55:10.070Z"
+    },
+    {
+      "id": 1784916975706,
+      "title": "Madness - It Must Be Love (Official HD Video)",
+      "url": "https://www.youtube.com/watch?v=vmezIIrFQmY",
+      "videoId": "vmezIIrFQmY",
+      "duration": 200000,
+      "requested_by": "2giveandtake",
+      "played": true,
+      "played_at": "2026-07-24T19:51:48.411Z"
+    },
+    {
+      "id": 1784916820796,
+      "title": "Up From The Bottom (Official Music Video) - Linkin Park",
+      "url": "https://www.youtube.com/watch?v=97Mj6pXYMd8",
+      "videoId": "97Mj6pXYMd8",
+      "duration": 185000,
+      "requested_by": "collcx",
+      "played": true,
+      "played_at": "2026-07-24T19:48:41.542Z"
+    },
+    {
+      "id": 1784916801475,
+      "title": "Metallica - Until It Sleeps (Official Music Video)",
+      "url": "https://www.youtube.com/watch?v=F3WIHtOmkBg",
+      "videoId": "F3WIHtOmkBg",
+      "duration": 274000,
+      "requested_by": "collcx",
+      "played": true,
+      "played_at": "2026-07-24T19:44:05.013Z"
+    },
+    {
+      "id": 1784921217909,
+      "title": "Lil Wayne - 6 Foot 7 Foot ft. Cory Gunz (Explicit) (Official Music Video)",
+      "url": "https://www.youtube.com/watch?v=c7tOAGY59uQ",
+      "videoId": "c7tOAGY59uQ",
+      "duration": 265000,
+      "requested_by": "iamnevergrowingup",
+      "played": true,
+      "played_at": "2026-07-24T19:39:38.248Z"
+    },
+    {
+      "id": 1784916783095,
+      "title": "Labyrinth - Magic Dance (Lyrics!)",
+      "url": "https://www.youtube.com/watch?v=z6DJmp21vcQ",
+      "videoId": "z6DJmp21vcQ",
+      "duration": 198000,
+      "requested_by": "collcx",
+      "played": true,
+      "played_at": "2026-07-24T19:36:18.608Z"
+    },
+    {
+      "id": 1784916763241,
+      "title": "Queen - Don't Stop Me Now (Official Video)",
+      "url": "https://www.youtube.com/watch?v=HgzGwKwLmgM",
+      "videoId": "HgzGwKwLmgM",
+      "duration": 212000,
+      "requested_by": "collcx",
+      "played": true,
+      "played_at": "2026-07-24T19:32:44.149Z"
+    },
+    {
+      "id": 1784916739702,
+      "title": "Bloodhound Gang - Fire water burn (explicit)",
+      "url": "https://www.youtube.com/watch?v=F7OvPTmhtiY",
+      "videoId": "F7OvPTmhtiY",
+      "duration": 291000,
+      "requested_by": "collcx",
+      "played": true,
+      "played_at": "2026-07-24T19:27:51.234Z"
+    },
+    {
+      "id": 1784918305488,
+      "title": "A Milli",
+      "url": "https://www.youtube.com/watch?v=xX-N3B8ulnI",
+      "videoId": "xX-N3B8ulnI",
+      "duration": 224000,
+      "requested_by": "betjamoe",
+      "played": true,
+      "played_at": "2026-07-24T19:24:05.463Z"
+    },
+    {
+      "id": 1784916719176,
+      "title": "Eminem - Lose Yourself (Official Video) (Explicit)",
+      "url": "https://www.youtube.com/watch?v=7YuAzR2XVAM",
+      "videoId": "7YuAzR2XVAM",
+      "duration": 329000,
+      "requested_by": "collcx",
+      "played": true,
+      "played_at": "2026-07-24T19:18:34.644Z"
+    },
+    {
+      "id": 1784916707722,
+      "title": "David Bowie - Heroes",
+      "url": "https://www.youtube.com/watch?v=bsYp9q3QNaQ",
+      "videoId": "bsYp9q3QNaQ",
+      "duration": 453000,
+      "requested_by": "collcx",
+      "played": true,
+      "played_at": "2026-07-24T19:10:59.395Z"
+    },
+    {
+      "id": 1784916687177,
+      "title": "Taylor Swift - You Need To Calm Down",
+      "url": "https://www.youtube.com/watch?v=Dkk9gvTmCXY",
+      "videoId": "Dkk9gvTmCXY",
+      "duration": 211000,
+      "requested_by": "collcx",
+      "played": true,
+      "played_at": "2026-07-24T19:06:52.464Z"
+    },
+    {
+      "id": 1784916684889,
+      "title": "\"Jaja Ding Dong\" Song | Eurovision Song Contest: The Story of Fire Saga",
+      "url": "https://www.youtube.com/watch?v=PlBUH8zMZng",
+      "videoId": "PlBUH8zMZng",
+      "duration": 119000,
+      "requested_by": "MissManatee",
+      "played": true,
+      "played_at": "2026-07-24T19:04:14.413Z"
+    },
+    {
+      "id": 1784916676751,
+      "title": "T-Pain - Church (Official HD Video) ft. Teddy Verseti",
+      "url": "https://www.youtube.com/watch?v=iFpsAfNvUkw",
+      "videoId": "iFpsAfNvUkw",
+      "duration": 243000,
+      "requested_by": "peacheswithtea",
+      "played": true,
+      "played_at": "2026-07-24T18:59:45.446Z"
+    },
+    {
+      "id": 1784916674109,
+      "title": "Blue Oyster Cult - (Don't Fear) The Reaper (Official Audio)",
+      "url": "https://www.youtube.com/watch?v=Dy4HA3vUv2c",
+      "videoId": "Dy4HA3vUv2c",
+      "duration": 309000,
+      "requested_by": "collcx",
+      "played": true,
+      "played_at": "2026-07-24T18:54:33.852Z"
+    },
+    {
+      "id": 1784916672091,
+      "title": "Taylor Swift - New Romantics",
+      "url": "https://www.youtube.com/watch?v=wyK7YuwUWsU",
+      "videoId": "wyK7YuwUWsU",
+      "duration": 262000,
+      "requested_by": "peacheswithtea",
+      "played": true,
+      "played_at": "2026-07-24T18:50:09.733Z"
+    },
+    {
+      "id": 1784916662984,
+      "title": "Toast,Yeah Toast,Toast Song ,Yeah Toast Song,yea Toast ,#5 Burnt Toast!",
+      "url": "https://www.youtube.com/watch?v=SHptn_3RyYE",
+      "videoId": "SHptn_3RyYE",
+      "duration": 142000,
+      "requested_by": "peacheswithtea",
+      "played": true,
+      "played_at": "2026-07-24T18:47:45.224Z"
+    },
+    {
+      "id": 1784916659798,
+      "title": "The Emptiness Machine (Official Music Video) - Linkin Park",
+      "url": "https://www.youtube.com/watch?v=SRXH9AbT280",
+      "videoId": "SRXH9AbT280",
+      "duration": 201000,
+      "requested_by": "collcx",
+      "played": true,
+      "played_at": "2026-07-24T18:44:22.036Z"
+    },
+    {
+      "id": 1784916651744,
+      "title": "For Whom The Bell Tolls (Remastered)",
+      "url": "https://www.youtube.com/watch?v=B_HSa1dEL9s",
+      "videoId": "B_HSa1dEL9s",
+      "duration": 310000,
+      "requested_by": "collcx",
+      "played": true,
+      "played_at": "2026-07-24T18:39:09.415Z"
+    },
+    {
+      "id": 1784916640040,
+      "title": "Simon & Garfunkel - The Boxer (Audio)",
+      "url": "https://www.youtube.com/watch?v=l3LFML_pxlY",
+      "videoId": "l3LFML_pxlY",
+      "duration": 309000,
+      "requested_by": "collcx",
+      "played": true,
+      "played_at": "2026-07-24T18:33:58.049Z"
+    },
+    {
+      "id": 1784916623980,
+      "title": "I Don’t Care (Official Lyric Video)",
+      "url": "https://www.youtube.com/watch?v=JhFebrpwFck",
+      "videoId": "JhFebrpwFck",
+      "duration": 219000,
+      "requested_by": "collcx",
+      "played": true,
+      "played_at": "2026-07-24T18:30:17.149Z"
+    },
+    {
+      "id": 1784916611578,
+      "title": "Fugees - Ready Or Not (Official HD Video)",
+      "url": "https://www.youtube.com/watch?v=aIXyKmElvv8",
+      "videoId": "aIXyKmElvv8",
+      "duration": 278000,
+      "requested_by": "collcx",
+      "played": true,
+      "played_at": "2026-07-24T18:25:37.099Z"
+    },
+    {
+      "id": 1784916555401,
+      "title": "Kool & The Gang - Celebration",
+      "url": "https://www.youtube.com/watch?v=3GwjfUFyY6M",
+      "videoId": "3GwjfUFyY6M",
+      "duration": 258000,
+      "requested_by": "MissManatee",
+      "played": true,
+      "played_at": "2026-07-24T18:21:17.173Z"
+    },
+    {
+      "id": 1784916508101,
+      "title": "Happily Ever After - Jordan Fisher & Angie Keilhauer | Magic Kingdom",
+      "url": "https://www.youtube.com/watch?v=KdjlUQYfWkY",
+      "videoId": "KdjlUQYfWkY",
+      "duration": 245000,
+      "requested_by": "MrsGrowingUp",
+      "played": true,
+      "played_at": "2026-07-24T18:17:09.568Z"
+    },
+    {
+      "id": 1784916075628,
+      "title": "Shannon - Let The Music Play (Official Music Video)",
+      "url": "https://www.youtube.com/watch?v=_-0sUuGufmw",
+      "videoId": "_-0sUuGufmw",
+      "duration": 220000,
+      "requested_by": "2giveandtake",
+      "played": true,
+      "played_at": "2026-07-24T18:13:27.919Z"
+    },
+    {
+      "id": 1784915208206,
+      "title": "Quiet Riot - Cum On Feel The Noize (Official Video)",
+      "url": "https://www.youtube.com/watch?v=ZxgMGk9JPVA",
+      "videoId": "ZxgMGk9JPVA",
+      "duration": 307000,
+      "requested_by": "RopeDropMohawk",
+      "played": true,
+      "played_at": "2026-07-24T18:13:26.789Z"
+    },
+    {
+      "id": 1784915183588,
+      "title": "The Tremeloes - Silence Is Golden with Lyrics",
+      "url": "https://www.youtube.com/watch?v=bYgniftVxQ8",
+      "videoId": "bYgniftVxQ8",
+      "duration": 205000,
+      "requested_by": "RopeDropMohawk",
+      "played": true,
+      "played_at": "2026-07-24T18:10:00.068Z"
+    },
+    {
+      "id": 1784915162268,
+      "title": "Björk - It's Oh So Quiet",
+      "url": "https://www.youtube.com/watch?v=htobTBlCvUU",
+      "videoId": "htobTBlCvUU",
+      "duration": 240000,
+      "requested_by": "RopeDropMohawk",
+      "played": true,
+      "played_at": "2026-07-24T18:05:57.200Z"
+    },
+    {
+      "id": 1784915144601,
+      "title": "Disturbed  - The Sound Of Silence (Official Music Video) [4K UPGRADE]",
+      "url": "https://www.youtube.com/watch?v=u9Dg-g7t2l4",
+      "videoId": "u9Dg-g7t2l4",
+      "duration": 263000,
+      "requested_by": "RopeDropMohawk",
+      "played": true,
+      "played_at": "2026-07-24T18:01:32.186Z"
+    },
+    {
+      "id": 1784914996880,
+      "title": "Billy Idol - White Wedding Pt 1",
+      "url": "https://www.youtube.com/watch?v=AAZQaYKZMTI",
+      "videoId": "AAZQaYKZMTI",
+      "duration": 211000,
+      "requested_by": "RopeDropMohawk",
+      "played": true,
+      "played_at": "2026-07-24T17:57:58.713Z"
+    },
+    {
+      "id": 1784914232725,
+      "title": "Lionel Richie - Hello (Official Music Video)",
+      "url": "https://www.youtube.com/watch?v=mHONNcZbwDY",
+      "videoId": "mHONNcZbwDY",
+      "duration": 327000,
+      "requested_by": "iamnevergrowingup",
+      "played": true,
+      "played_at": "2026-07-24T17:52:21.131Z"
+    },
+    {
+      "id": 1784910829215,
+      "title": "Command the display",
+      "url": "https://www.youtube.com/watch?v=64Do427Ayuw",
+      "videoId": "64Do427Ayuw",
+      "duration": 604000,
+      "requested_by": "Ston3rJ3sus",
+      "played": true,
+      "played_at": "2026-07-24T17:42:34.484Z"
+    }
+  ],
+  "music_volume": 75,
+  "fallback_playlist_url": "",
+  "fallback_tracks": [],
+  "fallback_mode": "off",
+  "max_song_duration": 0
+}

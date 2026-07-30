@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DJLeadBot Overlay</title>
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script src="/socket.io/socket.io.js"></script>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --teal:      #00d4b4;
+            --text-muted:#888;
+        }
+
+        body {
+            background: transparent;
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+        }
+
+        /* Song display widget */
+        #songDisplay {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            background: rgba(13, 13, 13, 0.88);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 14px 18px 12px;
+            min-width: 260px;
+            max-width: 360px;
+            backdrop-filter: blur(8px);
+        }
+
+        #songDisplay.hidden { display: none; }
+
+        .song-label {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: var(--teal);
+            margin-bottom: 4px;
+        }
+
+        #songTitle {
+            font-size: 14px;
+            font-weight: 600;
+            color: #e8e8e8;
+            margin: 0 0 3px 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        #requestedBy {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin: 0 0 10px 0;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--teal);
+            width: 0%;
+            transition: width 1s linear;
+            box-shadow: 0 0 6px var(--teal);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Song Display widget — position this in OBS as its own browser source -->
+    <div id="songDisplay" class="hidden">
+        <div class="song-label">Now Playing</div>
+        <h2 id="songTitle">Song Title</h2>
+        <p id="requestedBy">Requested by: -</p>
+        <div class="progress-bar">
+            <div id="songProgress" class="progress-fill"></div>
+        </div>
+    </div>
+
+    <!-- Hidden YouTube player -->
+    <div id="playerContainer" style="display:none"></div>
+
+    <script src="/song-request/overlay.js"></script>
+</body>
+</html>

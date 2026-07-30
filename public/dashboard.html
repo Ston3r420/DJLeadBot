@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DJLeadBot</title>
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg:     #0a0a0a;
+      --card:   #111;
+      --input:  #181818;
+      --border: #222;
+      --teal:   #00d4b4;
+      --teal-d: #00a896;
+      --text:   #e8e8e8;
+      --muted:  #666;
+      --danger: #e05252;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    /* ── Layout ── */
+    .app { display: flex; flex: 1; height: 100vh; overflow: hidden; }
+    .sidebar {
+      width: 280px; flex-shrink: 0;
+      background: var(--card);
+      border-right: 1px solid var(--border);
+      display: flex; flex-direction: column;
+      overflow-y: auto; padding: 20px 16px;
+      gap: 6px;
+    }
+    .main {
+      flex: 1; display: flex; flex-direction: column;
+      overflow: hidden;
+    }
+    .topbar {
+      display: flex; align-items: center; gap: 12px;
+      padding: 14px 24px;
+      border-bottom: 1px solid var(--border);
+      background: var(--card);
+      flex-shrink: 0;
+    }
+    .content {
+      flex: 1; overflow-y: auto;
+      padding: 20px 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      align-content: start;
+    }
+    @media (max-width: 900px) {
+      .app { flex-direction: column; height: auto; }
+      .sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--border); }
+      .main { overflow: visible; }
+      .content { grid-template-columns: 1fr; }
+    }
+
+    /* ── Sidebar logo ── */
+    .sidebar-logo {
+      display: flex; align-items: center; gap: 10px;
+      padding: 4px 4px 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+    .sidebar-logo img { width: 32px; height: 32px; border-radius: 6px; object-fit: contain; }
+    .sidebar-logo span { font-size: 15px; font-weight: 700; color: var(--teal); }
+
+    /* ── Sidebar sections ── */
+    .sidebar-label {
+      font-size: 10px; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; color: var(--muted);
+      padding: 10px 6px 4px;
+    }
+    .sidebar-btn {
+      display: flex; align-items: center; gap: 10px;
+      width: 100%; padding: 10px 12px;
+      background: transparent; border: none; border-radius: 8px;
+      color: var(--text); font-family: 'Inter', sans-serif;
+      font-size: 14px; font-weight: 500; cursor: pointer;
+      transition: background 0.12s, color 0.12s;
+      text-align: left;
+    }
+    .sidebar-btn:hover { background: var(--input); }
+    .sidebar-btn.active { background: rgba(0,212,180,0.12); color: var(--teal); }
+    .sidebar-btn .icon { font-size: 16px; width: 20px; text-align: center; flex-shrink: 0; }
+    .sidebar-divider { height: 1px; background: var(--border); margin: 8px 0; }
+
+    /* ── Transport bar ── */
+    .transport-wrap {
+      display: flex; align-items: center; gap: 8px; flex: 1;
+    }
+    .transport-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: 6px; padding: 9px 16px; border: none; border-radius: 8px;
+      font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: opacity 0.15s, transform 0.1s;
+      white-space: nowrap;
+    }
+    .transport-btn:active { transform: scale(0.96); }
+    .tb-play   { background: var(--teal); color: #000; }
+    .tb-play:hover { background: var(--teal-d); }
+    .tb-pause  { background: var(--input); color: var(--text); border: 1px solid var(--border); }
+    .tb-pause:hover { background: var(--border); }
+    .tb-skip   { background: rgba(224,82,82,0.12); color: var(--danger); border: 1px solid rgba(224,82,82,0.25); }
+    .tb-skip:hover { background: rgba(224,82,82,0.22); }
+    .tb-shuffle { background: var(--input); color: var(--text); border: 1px solid var(--border); }
+    .tb-shuffle:hover { background: var(--border); }
+
+    /* Volume in topbar */
+    .vol-wrap { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+    .vol-wrap label { font-size: 12px; color: var(--muted); white-space: nowrap; }
+    .vol-input {
+      width: 64px; background: var(--input); border: 1px solid var(--border);
+      border-radius: 7px; color: var(--text); font-family: 'Inter', sans-serif;
+      font-size: 13px; padding: 7px 10px; outline: none;
+    }
+    .vol-input:focus { border-color: var(--teal); }
+    .vol-set {
+      padding: 7px 12px; background: var(--input); border: 1px solid var(--border);
+      border-radius: 7px; color: var(--text); font-family: 'Inter', sans-serif;
+      font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .vol-set:hover { background: var(--border); }
+
+    /* ── Cards ── */
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 18px 20px;
+    }
+    .card-full { grid-column: 1 / -1; }
+    .card-title {
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.8px; color: var(--muted); margin-bottom: 14px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+
+    /* ── Inputs ── */
+    .inp {
+      width: 100%; background: var(--input); border: 1px solid var(--border);
+      border-radius: 8px; color: var(--text); font-family: 'Inter', sans-serif;
+      font-size: 14px; padding: 10px 12px; outline: none; transition: border-color 0.15s;
+    }
+    .inp:focus { border-color: var(--teal); }
+    .row { display: flex; gap: 8px; align-items: flex-end; }
+    .row .inp { flex: 1; }
+
+    /* ── Buttons ── */
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 9px 16px; border: none; border-radius: 8px;
+      font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: opacity 0.15s, transform 0.1s; white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--teal); color: #000; }
+    .btn-primary:hover:not(:disabled) { background: var(--teal-d); }
+    .btn-secondary { background: var(--input); color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover:not(:disabled) { background: var(--border); }
+    .btn-danger { background: rgba(224,82,82,0.12); color: var(--danger); border: 1px solid rgba(224,82,82,0.25); }
+    .btn-danger:hover:not(:disabled) { background: rgba(224,82,82,0.22); }
+    .btn-sm { padding: 5px 11px; font-size: 12px; }
+
+    /* ── Queue / list items ── */
+    .list-wrap { display: flex; flex-direction: column; gap: 4px; }
+    .list-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 12px; background: var(--input);
+      border: 1px solid var(--border); border-radius: 8px;
+      transition: border-color 0.12s;
+    }
+    .list-item.draggable { cursor: grab; }
+    .list-item.draggable:active { cursor: grabbing; }
+    .list-item.drag-over { border-color: var(--teal); box-shadow: 0 0 0 1px var(--teal); }
+    .list-item.dragging { opacity: 0.35; }
+    .drag-handle { color: var(--muted); font-size: 15px; cursor: grab; user-select: none; flex-shrink: 0; }
+    .song-num { font-size: 11px; color: var(--muted); width: 18px; flex-shrink: 0; text-align: right; }
+    .song-info { flex: 1; min-width: 0; }
+    .song-title { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .song-title a { color: var(--teal); text-decoration: none; }
+    .song-title a:hover { text-decoration: underline; }
+    .song-sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
+    .empty-state { text-align: center; padding: 28px 16px; color: var(--muted); font-size: 13px; }
+    .list-scroll { max-height: 340px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
+
+    /* ── Twitch bar (sidebar) ── */
+    .twitch-block {
+      background: var(--input); border: 1px solid var(--border);
+      border-radius: 10px; padding: 12px 14px; margin-top: 4px;
+    }
+    .twitch-block.needs-login { border-color: #9147ff; box-shadow: 0 0 12px rgba(145,71,255,0.2); }
+    .twitch-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .twitch-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex-shrink: 0; }
+    .twitch-dot.connected  { background: var(--teal); }
+    .twitch-dot.connecting { background: #f0a500; animation: pulse 1s infinite; }
+    .twitch-dot.error      { background: var(--danger); }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+    .twitch-name { font-size: 13px; font-weight: 600; flex: 1; }
+    .twitch-sub  { font-size: 11px; color: var(--muted); margin-bottom: 8px; }
+    .btn-twitch {
+      width: 100%; padding: 9px; background: #9147ff; color: #fff;
+      border: none; border-radius: 8px; font-family: 'Inter', sans-serif;
+      font-size: 13px; font-weight: 700; cursor: pointer; text-align: center;
+      text-decoration: none; display: block;
+      animation: twitchPulse 2s ease-in-out infinite;
+      transition: background 0.15s;
+    }
+    .btn-twitch:hover { background: #772ce8; }
+    .btn-twitch.connected { background: #3a1f6e; animation: none; font-size: 12px; }
+    .btn-twitch.connected:hover { background: #4a2a8e; }
+    .btn-disconnect {
+      width: 100%; margin-top: 6px; padding: 7px; background: transparent;
+      color: var(--danger); border: 1px solid rgba(224,82,82,0.3);
+      border-radius: 8px; font-family: 'Inter', sans-serif; font-size: 12px;
+      font-weight: 600; cursor: pointer;
+    }
+    .btn-disconnect:hover { background: rgba(224,82,82,0.12); }
+    @keyframes twitchPulse {
+      0%,100% { box-shadow: 0 0 10px rgba(145,71,255,0.4); }
+      50%     { box-shadow: 0 0 22px rgba(145,71,255,0.8); }
+    }
+
+    /* ── Collapsible sections ── */
+    .collapse-toggle {
+      display: flex; align-items: center; justify-content: space-between;
+      width: 100%; background: none; border: none; cursor: pointer;
+      color: var(--muted); font-family: 'Inter', sans-serif;
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.8px; padding: 0; margin-bottom: 14px;
+    }
+    .collapse-toggle .chevron { transition: transform 0.2s; font-size: 10px; }
+    .collapse-toggle.open .chevron { transform: rotate(180deg); }
+    .collapsible { overflow: hidden; transition: max-height 0.25s ease; }
+
+    /* ── Toasts ── */
+    #toasts {
+      position: fixed; bottom: 20px; right: 20px;
+      display: flex; flex-direction: column; gap: 8px; z-index: 9999; pointer-events: none;
+    }
+    .toast {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 11px 16px; font-size: 13px; font-weight: 500; color: var(--text);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+      animation: slideIn 0.2s ease, fadeOut 0.3s ease 2.7s forwards;
+      pointer-events: auto; max-width: 340px; word-break: break-word; line-height: 1.5;
+    }
+    .toast.success { border-left: 3px solid var(--teal); }
+    .toast.error   { border-left: 3px solid var(--danger); }
+    @keyframes slideIn { from { transform: translateX(30px); opacity: 0; } to { transform: none; opacity: 1; } }
+    @keyframes fadeOut { from { opacity: 1; } to { opacity: 0; transform: translateY(6px); } }
+
+    /* ── API banner ── */
+    #apiKeyBanner {
+      display: none; margin: 12px 24px 0;
+      background: rgba(224,82,82,0.08); border: 1px solid rgba(224,82,82,0.35);
+      border-radius: 10px; padding: 14px 18px; font-size: 13px; line-height: 1.7; color: var(--text);
+    }
+    #apiKeyBanner strong { color: var(--danger); }
+    #apiKeyBanner code { background: var(--input); padding: 1px 5px; border-radius: 4px; color: var(--teal); }
+    #apiKeyBanner a { color: var(--teal); }
+  </style>
+</head>
+<body>
+<div class="app">
+
+<!-- ── Sidebar ────────────────────────────────────────────────────────────── -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <img src="/logo.png" alt="DJLeadBot" />
+    <span>DJLeadBot</span>
+  </div>
+
+  <!-- Twitch -->
+  <div class="twitch-block needs-login" id="twitchBar">
+    <div class="twitch-row">
+      <div class="twitch-dot" id="twitchDot"></div>
+      <span class="twitch-name" id="twitchLabel">Twitch Chat</span>
+    </div>
+    <div class="twitch-sub" id="twitchSub">Not connected</div>
+    <a class="btn-twitch" id="twitchLoginBtn" href="/auth/twitch/login">Connect Twitch</a>
+    <button class="btn-disconnect" id="twitchDisconnectBtn" style="display:none">Disconnect</button>
+  </div>
+
+  <div class="sidebar-divider"></div>
+  <div class="sidebar-label">Settings</div>
+
+  <!-- Max duration -->
+  <div style="padding: 4px 6px 10px;">
+    <div style="font-size:12px;color:var(--muted);margin-bottom:6px;">Max song length (min, 0 = off)</div>
+    <div class="row">
+      <input class="inp" type="number" id="maxDurInput" min="0" step="1" value="0" placeholder="0" style="font-size:13px;padding:8px 10px;" />
+      <button class="btn btn-secondary btn-sm" id="maxDurBtn">Set</button>
+    </div>
+    <div id="maxDurStatus" style="font-size:11px;color:var(--muted);margin-top:7px;line-height:1.5;"></div>
+  </div>
+
+  <div class="sidebar-divider"></div>
+  <div class="sidebar-label">Playlist Mode</div>
+
+  <div style="padding: 4px 6px 8px;">
+    <div style="font-size:12px;color:var(--muted);margin-bottom:6px;">YouTube Playlist URL</div>
+    <input class="inp" type="text" id="fallbackUrl" placeholder="https://youtube.com/playlist?list=..." autocomplete="off" style="font-size:12px;padding:8px 10px;margin-bottom:8px;" />
+    <div class="row">
+      <button class="btn btn-primary btn-sm" id="fallbackLoadBtn" style="flex:1">Load</button>
+      <button class="btn btn-secondary btn-sm" id="playlistToggleBtn">Toggle</button>
+      <button class="btn btn-danger btn-sm" id="fallbackStopBtn">Clear</button>
+    </div>
+    <div id="fallbackStatus" style="font-size:11px;color:var(--muted);margin-top:8px;line-height:1.5;"></div>
+  </div>
+
+  <div class="sidebar-divider"></div>
+  <div class="sidebar-label">OBS Setup</div>
+  <div style="padding:4px 6px 8px;font-size:12px;color:var(--muted);line-height:1.8;">
+    Add a <strong style="color:var(--text)">Browser Source</strong> in OBS:<br/>
+    <code style="background:var(--input);color:var(--teal);padding:2px 5px;border-radius:4px;font-size:11px;">http://localhost:47822/overlay</code><br/>
+    Size: 1920×1080 · Enable audio
+  </div>
+</aside>
+
+<!-- ── Main ──────────────────────────────────────────────────────────────── -->
+<div class="main">
+
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="transport-wrap">
+      <button class="transport-btn tb-play"  id="playBtn">▶ Play</button>
+      <button class="transport-btn tb-pause" id="pauseBtn">⏸ Pause</button>
+      <button class="transport-btn tb-skip"  id="skipBtn">⏭ Skip</button>
+      <button class="transport-btn tb-shuffle" id="shuffleBtn">🔀 Shuffle</button>
+    </div>
+    <div class="vol-wrap">
+      <label for="volInput">Vol</label>
+      <input class="vol-input" type="number" id="volInput" min="0" max="100" value="100" />
+      <button class="vol-set" id="volBtn">Set</button>
+    </div>
+  </div>
+
+  <div id="apiKeyBanner">
+    <strong>⚠️ YouTube API key not set — playlists won't load.</strong><br/>
+    Add <code>YOUTUBE_API_KEY=your_key</code> to your <code>.env</code> and restart.
+    <a href="https://console.cloud.google.com" target="_blank" rel="noopener">Get a free key here.</a>
+  </div>
+
+  <!-- Content grid -->
+  <div class="content">
+
+    <!-- Add Song -->
+    <div class="card card-full">
+      <div class="card-title">Add Song</div>
+      <form id="addForm">
+        <div class="row">
+          <input class="inp" type="text" id="addInput" placeholder="Song name, YouTube URL, or playlist URL" autocomplete="off" />
+          <button type="submit" class="btn btn-primary" id="addBtn">Add</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Queue -->
+    <div class="card card-full">
+      <div class="card-title">
+        <span>Queue</span>
+        <button class="btn btn-danger btn-sm" id="clearBtn">Clear All</button>
+      </div>
+      <div class="list-scroll" id="queueList"><div class="empty-state">Queue is empty</div></div>
+    </div>
+
+    <!-- Playlist tracks -->
+    <div class="card card-full" id="playlistCard" style="display:none">
+      <div class="card-title"><span>Playlist Tracks</span></div>
+      <div class="list-scroll" id="playlistTrackList"></div>
+    </div>
+
+    <!-- History -->
+    <div class="card card-full">
+      <div class="card-title">
+        <span>Played</span>
+        <button class="btn btn-danger btn-sm" id="clearHistoryBtn">Clear All</button>
+      </div>
+      <div class="list-scroll" id="historyList"><div class="empty-state">Nothing played yet</div></div>
+    </div>
+
+    <!-- Song Lookup -->
+    <div class="card card-full">
+      <div class="card-title">Song Lookup</div>
+      <div class="row" style="margin-bottom:10px">
+        <input class="inp" type="text" id="lookupInput" placeholder="Search play history..." autocomplete="off" />
+        <button class="btn btn-secondary" id="lookupBtn">Search</button>
+      </div>
+      <div id="lookupResults"></div>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+</div><!-- /app -->
+
+<div id="toasts"></div>
+<script src="/socket.io/socket.io.js"></script>
+<script>
+// ── Utilities ──────────────────────────────────────────────────────────────
+function toast(msg, type = 'success') {
+  const el = document.createElement('div');
+  el.className = `toast ${type}`;
+  el.textContent = msg;
+  document.getElementById('toasts').appendChild(el);
+  setTimeout(() => el.remove(), 3200);
+}
+async function api(method, url, body) {
+  const opts = { method };
+  if (body) { opts.headers = { 'Content-Type': 'application/json' }; opts.body = JSON.stringify(body); }
+  const res = await fetch(url, opts);
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+  return data;
+}
+function esc(s) {
+  if (s == null) return '';
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function fmtDur(ms) {
+  if (!ms) return '';
+  const s = Math.floor(ms / 1000);
+  return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+}
+
+// ── Queue ──────────────────────────────────────────────────────────────────
+let dragSrcEl = null;
+
+function makeDraggable(el, container, onDrop) {
+  el.addEventListener('dragstart', e => {
+    dragSrcEl = el; el.classList.add('dragging');
+    e.dataTransfer.effectAllowed = 'move';
+    e.dataTransfer.setData('text/plain', el.dataset.id);
+  });
+  el.addEventListener('dragend', () => {
+    el.classList.remove('dragging');
+    container.querySelectorAll('.list-item').forEach(r => r.classList.remove('drag-over'));
+  });
+  el.addEventListener('dragover', e => {
+    e.preventDefault(); e.dataTransfer.dropEffect = 'move';
+    if (dragSrcEl && dragSrcEl !== el) {
+      container.querySelectorAll('.list-item').forEach(r => r.classList.remove('drag-over'));
+      el.classList.add('drag-over');
+    }
+  });
+  el.addEventListener('dragleave', () => el.classList.remove('drag-over'));
+  el.addEventListener('drop', async e => {
+    e.preventDefault(); el.classList.remove('drag-over');
+    if (!dragSrcEl || dragSrcEl === el) return;
+    const items = [...container.querySelectorAll('.list-item[data-id]')];
+    const from = items.indexOf(dragSrcEl), to = items.indexOf(el);
+    if (from === to) return;
+    if (from < to) el.after(dragSrcEl); else el.before(dragSrcEl);
+    container.querySelectorAll('.list-item[data-id]').forEach((r, idx) => {
+      const n = r.querySelector('.song-num'); if (n) n.textContent = idx + 1;
+    });
+    const newOrder = [...container.querySelectorAll('.list-item[data-id]')].map(r => r.dataset.id);
+    try { await onDrop(newOrder); }
+    catch (err) { toast(err.message, 'error'); loadQueue(); }
+  });
+}
+
+function buildQueueList(queue) {
+  const ql = document.getElementById('queueList');
+  if (!queue.length) { ql.innerHTML = '<div class="empty-state">Queue is empty</div>'; return; }
+  ql.innerHTML = '';
+  queue.forEach((s, i) => {
+    const el = document.createElement('div');
+    el.className = 'list-item draggable'; el.draggable = true; el.dataset.id = s.id;
+    el.innerHTML = `
+      <span class="drag-handle">⠿</span>
+      <span class="song-num">${i + 1}</span>
+      <div class="song-info">
+        <div class="song-title"><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title || 'Unknown')}</a></div>
+        <div class="song-sub">@${esc(s.requested_by || s.requestedBy || '?')}${s.duration ? ' · ' + fmtDur(s.duration) : ''}</div>
+      </div>
+      ${i > 0 ? `<button class="btn btn-secondary btn-sm play-next-btn" data-id="${s.id}">▲ Next</button>` : ''}
+      <button class="btn btn-danger btn-sm remove-btn" data-id="${s.id}">✕</button>`;
+    makeDraggable(el, ql, ids => api('POST', '/api/queue/reorder', { ids }));
+    ql.appendChild(el);
+  });
+  ql.querySelectorAll('.play-next-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      try { await api('POST', '/api/queue/priority', { id: btn.dataset.id }); toast('▲ Moved to top'); loadQueue(); }
+      catch (err) { toast(err.message, 'error'); }
+    });
+  });
+  ql.querySelectorAll('.remove-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      try { await api('DELETE', `/api/queue/${btn.dataset.id}`); toast('Removed'); loadQueue(); }
+      catch (err) { toast(err.message, 'error'); }
+    });
+  });
+}
+
+async function loadQueue() {
+  const [queue, history] = await Promise.all([
+    api('GET', '/api/queue').catch(() => []),
+    api('GET', '/api/playlist').catch(() => [])
+  ]);
+  buildQueueList(queue);
+  const hl = document.getElementById('historyList');
+  if (!history.length) { hl.innerHTML = '<div class="empty-state">Nothing played yet</div>'; return; }
+  hl.innerHTML = '';
+  history.forEach((s, i) => {
+    const el = document.createElement('div');
+    el.className = 'list-item';
+    el.innerHTML = `
+      <span class="song-num">${i + 1}</span>
+      <div class="song-info">
+        <div class="song-title"><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title || 'Unknown')}</a></div>
+        <div class="song-sub">@${esc(s.requested_by || '?')}${s.played_at ? ' · ' + new Date(s.played_at).toLocaleTimeString() : ''}</div>
+      </div>`;
+    hl.appendChild(el);
+  });
+}
+loadQueue();
+setInterval(loadQueue, 10000);
+
+// ── Playback ────────────────────────────────────────────────────────────────
+document.getElementById('playBtn').addEventListener('click', async () => {
+  try { await api('POST', '/api/controls/resume'); toast('▶ Playing'); }
+  catch (err) { toast(err.message, 'error'); }
+});
+document.getElementById('pauseBtn').addEventListener('click', async () => {
+  try { await api('POST', '/api/controls/pause'); toast('⏸ Paused'); }
+  catch (err) { toast(err.message, 'error'); }
+});
+document.getElementById('skipBtn').addEventListener('click', async () => {
+  try { await api('POST', '/api/controls/skip'); toast('⏭ Skipped'); }
+  catch (err) { toast(err.message, 'error'); }
+});
+
+// ── Volume ──────────────────────────────────────────────────────────────────
+document.getElementById('volBtn').addEventListener('click', async () => {
+  const v = parseInt(document.getElementById('volInput').value, 10);
+  if (isNaN(v)) { toast('Enter 0–100', 'error'); return; }
+  try { await api('POST', '/api/controls/volume', { volume: v }); toast(`Volume → ${Math.max(0,Math.min(100,v))}%`); }
+  catch (err) { toast(err.message, 'error'); }
+});
+
+// ── Add Song ────────────────────────────────────────────────────────────────
+document.getElementById('addForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const btn = document.getElementById('addBtn');
+  const input = document.getElementById('addInput');
+  const query = input.value.trim();
+  if (!query) { toast('Enter a song name or URL', 'error'); return; }
+  btn.disabled = true; btn.textContent = '...';
+  try {
+    const data = await api('POST', '/api/queue/priority', { query, requested_by: 'dashboard' });
+    if (data.playlist) {
+      let msg = `Added ${data.count} song${data.count === 1 ? '' : 's'} from playlist`;
+      const extras = [];
+      if (data.skippedDupe) extras.push(`${data.skippedDupe} dupes`);
+      if (data.skippedLong) extras.push(`${data.skippedLong} too long`);
+      if (extras.length) msg += ` (skipped: ${extras.join(', ')})`;
+      toast(msg);
+    } else { toast(`Added: ${data.entry?.title || 'song'}`); }
+    input.value = ''; loadQueue();
+  } catch (err) {
+    toast(err.message, 'error');
+    if (err.message.includes('YOUTUBE_API_KEY')) document.getElementById('apiKeyBanner').style.display = 'block';
+  } finally { btn.disabled = false; btn.textContent = 'Add'; }
+});
+
+// ── Clear / Shuffle ─────────────────────────────────────────────────────────
+document.getElementById('clearBtn').addEventListener('click', async () => {
+  if (!confirm('Clear the entire queue?')) return;
+  try { await api('DELETE', '/api/queue'); toast('Queue cleared'); loadQueue(); }
+  catch (err) { toast(err.message, 'error'); }
+});
+document.getElementById('shuffleBtn').addEventListener('click', async () => {
+  try { await api('POST', '/api/queue/shuffle'); toast('🔀 Shuffled'); loadQueue(); }
+  catch (err) { toast(err.message, 'error'); }
+});
+document.getElementById('clearHistoryBtn').addEventListener('click', async () => {
+  if (!confirm('Clear play history?')) return;
+  try { await api('DELETE', '/api/playlist'); toast('History cleared'); loadQueue(); }
+  catch (err) { toast(err.message, 'error'); }
+});
+
+// ── Settings ────────────────────────────────────────────────────────────────
+async function loadSettings() {
+  try {
+    const s = await api('GET', '/api/settings');
+    const v = s.max_song_duration ?? 0;
+    document.getElementById('maxDurInput').value = v;
+    document.getElementById('maxDurStatus').textContent = v
+      ? `Max: ${v} min per song`
+      : 'No length limit';
+  } catch (_) {}
+}
+loadSettings();
+document.getElementById('maxDurBtn').addEventListener('click', async () => {
+  const v = parseFloat(document.getElementById('maxDurInput').value);
+  if (isNaN(v) || v < 0) { toast('Enter a number >= 0', 'error'); return; }
+  try {
+    await api('POST', '/api/settings', { max_song_duration: v });
+    toast(v ? `Max length: ${v} min` : 'Length limit removed');
+    document.getElementById('maxDurStatus').textContent = v ? `Max: ${v} min per song` : 'No length limit';
+  } catch (err) { toast(err.message, 'error'); }
+});
+
+// ── Song Lookup ─────────────────────────────────────────────────────────────
+async function doLookup() {
+  const q = document.getElementById('lookupInput').value.trim();
+  const out = document.getElementById('lookupResults');
+  if (!q) { out.innerHTML = ''; return; }
+  out.innerHTML = '<span style="color:var(--muted);font-size:12px">Searching...</span>';
+  try {
+    const d = await api('GET', `/api/history/search?q=${encodeURIComponent(q)}`);
+    if (!d.count) { out.innerHTML = '<span style="color:var(--muted);font-size:12px">No results.</span>'; return; }
+    const badge = `<span style="background:var(--teal);color:#000;font-weight:700;border-radius:20px;padding:2px 10px;font-size:12px;margin-right:8px">${d.count} play${d.count !== 1 ? 's' : ''}</span>`;
+    const rows = d.results.map(s => {
+      const when = s.played_at ? new Date(s.played_at).toLocaleString() : '—';
+      return `<div class="list-item" style="padding:8px 10px">
+        <div class="song-info">
+          <div class="song-title"><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title || 'Unknown')}</a></div>
+          <div class="song-sub">@${esc(s.requested_by || '?')} · ${esc(when)}</div>
+        </div></div>`;
+    }).join('');
+    out.innerHTML = `<div style="margin-bottom:8px">${badge}<span style="font-size:12px;color:var(--muted)">"${esc(q)}"</span></div>
+      <div style="max-height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:4px">${rows}</div>`;
+  } catch (err) { out.innerHTML = `<span style="color:var(--danger);font-size:12px">${esc(err.message)}</span>`; }
+}
+document.getElementById('lookupBtn').addEventListener('click', doLookup);
+document.getElementById('lookupInput').addEventListener('keydown', e => { if (e.key === 'Enter') doLookup(); });
+
+// ── Twitch ──────────────────────────────────────────────────────────────────
+const socket = io();
+socket.on('queue_update', buildQueueList);
+socket.on('settings', s => {
+  const v = s.max_song_duration ?? 0;
+  document.getElementById('maxDurInput').value = v;
+  document.getElementById('maxDurStatus').textContent = v ? `Max: ${v} min per song` : 'No length limit';
+});
+socket.on('connect', () => {
+  fetch('/api/twitch/status').then(r => r.json()).then(applyTwitchStatus).catch(() => {});
+  setTimeout(() => fetch('/api/twitch/status').then(r => r.json()).then(applyTwitchStatus).catch(() => {}), 2000);
+});
+function applyTwitchStatus({ status, username, channel }) {
+  const bar  = document.getElementById('twitchBar');
+  const dot  = document.getElementById('twitchDot');
+  const lbl  = document.getElementById('twitchLabel');
+  const sub  = document.getElementById('twitchSub');
+  const btn  = document.getElementById('twitchLoginBtn');
+  const disc = document.getElementById('twitchDisconnectBtn');
+  dot.className = 'twitch-dot ' + (status || 'disconnected');
+  btn.style.display = 'block';
+  if (status === 'connected') {
+    bar.classList.remove('needs-login');
+    lbl.textContent = `@${username}`; sub.textContent = `#${channel}`;
+    btn.textContent = '🔄 Reconnect'; btn.className = 'btn-twitch connected';
+    disc.style.display = 'block';
+  } else if (status === 'connecting') {
+    bar.classList.add('needs-login');
+    lbl.textContent = 'Twitch'; sub.textContent = 'Connecting...';
+    btn.textContent = 'Connecting...'; btn.className = 'btn-twitch connected';
+    disc.style.display = 'none';
+  } else {
+    bar.classList.add('needs-login');
+    lbl.textContent = 'Twitch Chat'; sub.textContent = 'Not connected';
+    btn.textContent = 'Connect Twitch'; btn.className = 'btn-twitch';
+    disc.style.display = 'none';
+  }
+}
+socket.on('twitch_status', applyTwitchStatus);
+document.getElementById('twitchDisconnectBtn').addEventListener('click', async () => {
+  if (!confirm('Disconnect from Twitch?')) return;
+  try { await api('POST', '/auth/twitch/disconnect'); toast('Disconnected'); }
+  catch (err) { toast(err.message, 'error'); }
+});
+
+// ── Playlist Mode ───────────────────────────────────────────────────────────
+async function loadFallbackState() {
+  try { const d = await api('GET', '/api/fallback-playlist'); applyFallbackState(d); } catch (_) {}
+}
+loadFallbackState();
+
+function applyFallbackState({ url, tracks, mode }) {
+  const status    = document.getElementById('fallbackStatus');
+  const toggleBtn = document.getElementById('playlistToggleBtn');
+  const trackList = document.getElementById('playlistTrackList');
+  const card      = document.getElementById('playlistCard');
+  if (url) document.getElementById('fallbackUrl').value = url;
+  const count = Array.isArray(tracks) ? tracks.length : 0;
+  const isActive = (mode === 'fallback' || mode === 'override') && count > 0;
+
+  if (!url || !count) {
+    status.textContent = 'No playlist loaded.';
+    toggleBtn.style.cssText = ''; card.style.display = 'none';
+  } else if (isActive) {
+    status.innerHTML = `<strong style="color:var(--teal)">▶ Active</strong> — ${count} tracks`;
+    toggleBtn.style.background = 'var(--teal)'; toggleBtn.style.color = '#000';
+    card.style.display = 'block';
+  } else {
+    status.textContent = `${count} tracks — off`;
+    toggleBtn.style.cssText = ''; card.style.display = 'block';
+  }
+
+  if (count > 0) {
+    trackList.innerHTML = '';
+    let plDragSrc = null;
+    tracks.forEach((t, i) => {
+      const dur = t.duration ? ` · ${fmtDur(t.duration)}` : '';
+      const trackId = t.id || t.videoId;
+      const el = document.createElement('div');
+      el.className = 'list-item draggable'; el.draggable = true; el.dataset.id = trackId;
+      el.innerHTML = `
+        <span class="drag-handle">⠿</span>
+        <span class="song-num">${i + 1}</span>
+        <div class="song-info">
+          <div class="song-title"><a href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.title || 'Unknown')}</a></div>
+          <div class="song-sub">${esc(dur.trim())}</div>
+        </div>
+        <button class="btn btn-secondary btn-sm pl-queue-next-btn" data-url="${esc(t.url)}" data-title="${esc(t.title || 'Unknown')}">▲ Queue</button>`;
+      makeDraggable(el, trackList, ids => api('POST', '/api/fallback-playlist/reorder', { ids }));
+      trackList.appendChild(el);
+    });
+    trackList.querySelectorAll('.pl-queue-next-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        try {
+          await api('POST', '/api/queue/priority', { query: btn.dataset.url, requested_by: 'dashboard' });
+          toast(`▲ Queued: ${btn.dataset.title}`); loadQueue();
+        } catch (err) { toast(err.message, 'error'); }
+      });
+    });
+  }
+}
+socket.on('fallback_playlist', applyFallbackState);
+
+document.getElementById('fallbackLoadBtn').addEventListener('click', async () => {
+  const url = document.getElementById('fallbackUrl').value.trim();
+  if (!url) { toast('Paste a YouTube playlist URL first', 'error'); return; }
+  const btn = document.getElementById('fallbackLoadBtn');
+  btn.disabled = true; btn.textContent = 'Loading...';
+  try {
+    const d = await api('POST', '/api/fallback-playlist', { url, mode: 'fallback' });
+    toast(`Loaded — ${d.count} tracks`);
+  } catch (err) { toast(err.message, 'error'); }
+  finally { btn.disabled = false; btn.textContent = 'Load'; }
+});
+document.getElementById('fallbackStopBtn').addEventListener('click', async () => {
+  try {
+    await api('DELETE', '/api/fallback-playlist');
+    toast('Playlist cleared');
+    // Don't wipe the URL input — let them reload the same playlist easily
+  }
+  catch (err) { toast(err.message, 'error'); }
+});
+document.getElementById('playlistToggleBtn').addEventListener('click', async () => {
+  try {
+    const d = await api('GET', '/api/fallback-playlist');
+    if (!d.url || !d.tracks?.length) { toast('Load a playlist first', 'error'); return; }
+    const isActive = d.mode === 'fallback' || d.mode === 'override';
+    await api('POST', '/api/fallback-playlist', { url: d.url, mode: isActive ? 'off' : 'fallback' });
+    toast(isActive ? 'Playlist off' : 'Playlist on');
+  } catch (err) { toast(err.message, 'error'); }
+});
+</script>
+</body>
+</html>
