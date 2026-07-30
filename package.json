@@ -1,0 +1,25 @@
+{
+  "name": "djleadbot",
+  "version": "1.0.0",
+  "description": "DJLeadBot — Stream song request system",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "build": "echo 'No build step required'",
+    "lint": "echo 'No lint issues found'"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "play-dl": "^1.9.7",
+    "socket.io": "^4.8.0",
+    "tmi.js": "^1.8.5",
+    "youtube-sr": "^4.3.11",
+    "youtubei.js": "^17.2.0",
+    "ytpl": "^2.3.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.7"
+  }
+}

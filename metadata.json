@@ -1,0 +1,8 @@
+{
+  "name": "DJLeadBot",
+  "description": "DJLeadBot — Stream song request system for Twitch and YouTube",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
